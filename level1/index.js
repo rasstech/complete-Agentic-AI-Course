@@ -11,6 +11,10 @@ const port = process.env.PORT || 5000
 
 app.use(express.json())
 
+// const ai= new GoogleGenAI({
+//     apiKey:process.env.GEMINI_API_KEY
+// })
+
 // streaming
 // const main=async ()=>{
 //     const responseStream=await ai.models.generateContentStream({
@@ -37,20 +41,25 @@ app.use(express.json())
 
 // main()
 
-// const ai= new GoogleGenAI({
-//     apiKey:process.env.GEMINI_API_KEY
-// })
+
 
 // project
 
 // app.post("/chat",async (req,res)=>{
+//     console.log('req.body:', req.body)
 //     const {prompt}=req.body
-//     const result=await ai.models.generateContent({
-//         model:"gemini-3.5-flash",
-//         contents:prompt
-//     })
 
-//     return res.json(result.text)
+//     try{
+//         const result=await ai.models.generateContent({
+//             model:"gemini-3.5-flash",
+//             contents:prompt
+//         })
+
+//         return res.json(result.text)
+//     }catch(err){
+//         console.log(err)
+//         return res.status(500).json({error:"something went wrong"})
+//     }
 
 // })
 

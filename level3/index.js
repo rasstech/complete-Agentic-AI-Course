@@ -19,7 +19,7 @@ const port = process.env.PORT || 5000
 
 app.use(express.json())
 
-const client=new MongoClient("add your db url")
+const client=new MongoClient("mongodb+srv://rasstech88_db_user:9cD4lKMe1djC96bk@cluster0.isgy0bs.mongodb.net/langgraph")
 
 const checkpointer=new MongoDBSaver({client})
 

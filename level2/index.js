@@ -12,7 +12,7 @@ const app = express()
 const port = process.env.PORT || 5000
 
 
-
+ 
 app.use(express.json())
 
 
@@ -56,7 +56,12 @@ const tool2= tool(
 
 const tools=[tool1,tool2]
 
-const model = new ChatGoogle("gemini-2.5-flash").bindTools(tools)
+const apiKey = process.env.GEMINI_API_KEY
+if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is required to use the Gemini API")
+}
+
+const model = new ChatGoogle("gemini-3.5-flash-lite", { apiKey }).bindTools(tools)
 
 const toolNode=new ToolNode(tools)
 
@@ -102,6 +107,27 @@ const graph=new StateGraph(MessagesAnnotation)
 
 app.post("/chat", async (req, res) => {
     const { prompt } = req.body
+
+    // invoke with LangChain : automatcally decides when to use tools and when to respond directly
+    // const agent = createAgent({
+    //     model,
+    //     tools:[tool1,tool2],
+    //     systemPrompt:"you are a helpful assistant, you have access to tools for sending email and addition of two numbers, use them when needed"    
+        
+    // })
+    // const rs  = await agent.invoke({
+    //     messages:[
+    //         {
+    //             role:"user",
+    //             content:prompt
+    //         }
+    //     ]
+    // })
+    // console.log(rs.messages)
+
+
+
+    // // invoke the graph with the prompt : custom implementation of agent and tool nodes, you can customize the flow of the conversation and how the tools are used
     const result=await graph.invoke({
         messages:[
             {
