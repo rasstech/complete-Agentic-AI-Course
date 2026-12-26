@@ -37,7 +37,8 @@ const modelwithTools=ai.bindTools(
         function:{
             name:t.name,
             description:t.description,
-            parameters:t.inputSchema
+            parameters:t.inputSchema/
+            
         }
     }))
 )
